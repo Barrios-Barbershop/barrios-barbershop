@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barrio's Barber Shop — Old School Barberia</title>
+  <style>
+    /* =====================================================================
+       PALETTE & DESIGN TOKENS (American Traditional / Old School Tattoo)
+       ===================================================================== */
+    :root {
+      --paper: #F5EFE2;
+      --paper-dark: #EAE0CA;
+      --ink: #181512;
+      --vermilion: #C83E2B;
+      --vermilion-dark: #9D2D1E;
+      --sepia: #6E472B;
+      --ink-blue: #2B4C7E;
+      --shadow-hard: 4px 4px 0px #181512;
+      --shadow-lg: 7px 7px 0px #181512;
+      --border-thick: 3px solid #181512;
+      --border-heavy: 4px solid #181512;
+      --font-display: "Impact", "Arial Black", "Trebuchet MS", sans-serif;
+      --font-body: "Georgia", "Times New Roman", serif;
+      --font-mono: "Courier New", Courier, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(24, 21, 18, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(110, 71, 43, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* =====================================================================
+       TYPOGRAPHY & OLD SCHOOL ELEMENTS
+       ===================================================================== */
+    .font-display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .flash-card {
+      background: var(--paper-dark);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      border-radius: 4px;
+    }
+
+    .btn-old {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--vermilion);
+      color: var(--paper);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      padding: 10px 18px;
+      border-radius: 3px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-old:hover {
+      background: var(--vermilion-dark);
+      transform: translate(-1px, -1px);
+    }
+
+    .btn-old:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #181512;
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-ink:hover {
+      background: var(--ink-blue);
+    }
+
+    .btn-paper {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-paper:hover {
+      background: var(--paper-dark);
+    }
+
+    .ribbon-title {
+      display: inline-block;
+      background: var(--vermilion);
+      color: var(--paper);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 8px 26px;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.6vw, 2.2rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-sub {
+      margin: 12px auto 0;
+      max-width: 620px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--sepia);
+    }
+
+    /* =====================================================================
+       1. HEADER COMPATTO
+       ===================================================================== */
+    .barber-stripe {
+      height: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--vermilion) 0 12px,
+        var(--paper) 12px 24px,
+        var(--ink-blue) 24px 36px,
+        var(--paper) 36px 48px
+      );
+      border-bottom: 2px solid var(--ink);
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--paper);
+      border-bottom: var(--border-heavy);
+      box-shadow: 0 3px 0 rgba(24, 21, 18, 0.14);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 70px;
+      padding: 8px 0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-circle {
+      position: relative;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: var(--border-thick);
+      border-color: var(--vermilion);
+      outline: 2px solid var(--ink);
+      background: var(--paper-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-fallback {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      line-height: 1;
+      text-align: center;
+      color: var(--ink);
+      padding: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+    }
+
+    .brand-tag {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--sepia);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    nav.desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 18px;
+    }
+
+    nav.desktop-nav a {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav.desktop-nav a:hover {
+      color: var(--vermilion);
+      border-bottom-color: var(--vermilion);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-btn, .cart-btn, .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: var(--border-thick);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--paper-dark);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 3px;
+    }
+
+    .auth-btn:hover, .cart-btn:hover, .menu-toggle:hover {
+      background: var(--vermilion);
+      color: var(--paper);
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--vermilion);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: var(--paper-dark);
+      border-top: var(--border-thick);
+      padding: 10px 16px 14px;
+      gap: 6px;
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 8px 4px;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid rgba(24, 21, 18, 0.16);
+    }
+
+    @media (min-width: 900px) {
+      nav.desktop-nav {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       2. HERO SECTION
+       ===================================================================== */
+    section.hero {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #181512 0 18px,
+          #211C18 18px 36px
+        );
+      color: var(--paper);
+      border-bottom: var(--border-heavy);
+      padding: 68px 16px 76px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(24, 21, 18, 0.72) 0%,
+        rgba(24, 21, 18, 0.56) 50%,
+        rgba(24, 21, 18, 0.82) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    section.hero > .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-logo-ring {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 26px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 6px solid var(--vermilion);
+      outline: 5px solid var(--ink);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-logo-fallback {
+      font-family: var(--font-display);
+      color: var(--ink);
+      font-size: 1.25rem;
+      line-height: 1.1;
+      padding: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 28px;
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: 0.06em;
+      color: var(--paper);
+      text-shadow: 4px 4px 0 var(--vermilion), 7px 7px 0 var(--ink);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-upload-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 18px;
+      background: rgba(24, 21, 18, 0.78);
+      color: var(--paper);
+      border: 2px solid rgba(245, 239, 226, 0.55);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+
+    .hero-upload-link:hover {
+      background: var(--ink);
+      border-color: var(--paper);
+    }
+
+    /* =====================================================================
+       3. LISTINO SERVIZI
+       ===================================================================== */
+    section.services-section {
+      padding: 68px 0;
+      border-bottom: var(--border-heavy);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-col {
+      background: var(--paper-dark);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 22px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-col-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 3px dashed var(--sepia);
+    }
+
+    .service-col-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+    }
+
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .service-item {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      padding: 12px;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .service-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .service-duration {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .service-price {
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--vermilion);
+      letter-spacing: 0.04em;
+    }
+
+    .service-book-btn {
+      align-self: flex-start;
+      padding: 5px 12px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      background: var(--vermilion);
+      color: var(--paper);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 2px;
+    }
+
+    .service-book-btn:hover {
+      background: var(--vermilion-dark);
+    }
+
+    /* =====================================================================
+       4. PRENOTAZIONE
+       ===================================================================== */
+    section.booking-section {
+      padding: 68px 0;
+      background: var(--paper-dark);
+      border-bottom: var(--border-heavy);
+    }
+
+    .booking-box {
+      background: var(--paper);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-lg);
+      padding: 26px;
+      border-radius: 4px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 11px 12px;
+      background: var(--paper-dark);
+      border: var(--border-thick);
+      border-radius: 3px;
+      font-size: 0.96rem;
+    }
+
+    .field-control:focus {
+      outline: 2px solid var(--ink-blue);
+      background: #fff;
+    }
+
+    .day-alert {
+      background: var(--vermilion);
+      color: var(--paper);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+    }
+
+    .slots-panel {
+      background: var(--paper-dark);
+      border: var(--border-thick);
+      padding: 16px;
+      border-radius: 3px;
+      margin-bottom: 18px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .slot-btn {
+      padding: 8px 6px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .slot-btn:hover {
+      background: var(--ink-blue);
+      color: var(--paper);
+    }
+
+    .slot-btn.active {
+      background: var(--vermilion);
+      color: var(--paper);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .booking-summary {
+      background: var(--ink);
+      color: var(--paper);
+      border: var(--border-thick);
+      padding: 14px 16px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    /* =====================================================================
+       5. AREA CLIENTI
+       ===================================================================== */
+    section.clients-section {
+      padding: 68px 0;
+      border-bottom: var(--border-heavy);
+    }
+
+    .clients-box {
+      background: var(--paper-dark);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-lg);
+      padding: 26px;
+      border-radius: 4px;
+    }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 11px;
+      border: var(--border-thick);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--vermilion);
+      color: var(--paper);
+    }
+
+    .feedback-box {
+      padding: 10px 14px;
+      border: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      border-radius: 3px;
+    }
+
+    .feedback-ok {
+      background: var(--ink-blue);
+      color: var(--paper);
+    }
+
+    .feedback-err {
+      background: var(--vermilion);
+      color: var(--paper);
+    }
+
+    .card-pass {
+      background: var(--paper);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 20px;
+      border-radius: 3px;
+    }
+
+    .booking-history-item {
+      background: var(--paper-dark);
+      border: 2px solid var(--ink);
+      padding: 12px 14px;
+      border-radius: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* =====================================================================
+       6. SHOP & GALLERIA
+       ===================================================================== */
+    section.shop-section,
+    section.gallery-section {
+      padding: 68px 0;
+      border-bottom: var(--border-heavy);
+    }
+
+    section.gallery-section {
+      background: var(--paper-dark);
+    }
+
+    .products-grid,
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--paper-dark);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 14px;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .product-art {
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 2px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--vermilion);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border: var(--border-thick);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .gallery-card {
+      background: var(--paper);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 10px;
+      border-radius: 3px;
+      text-align: left;
+    }
+
+    .gallery-caption {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+    }
+
+    .gallery-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--sepia);
+      color: var(--paper);
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    /* =====================================================================
+       7. FOOTER
+       ===================================================================== */
+    footer.site-footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 52px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 2px dashed rgba(245, 239, 226, 0.25);
+    }
+
+    @media (min-width: 780px) {
+      .footer-grid {
+        grid-template-columns: 1.3fr 1fr 1fr;
+      }
+    }
+
+    .footer-heading {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: var(--vermilion);
+      margin: 0 0 10px;
+    }
+
+    .footer-copy {
+      text-align: center;
+      padding-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: rgba(245, 239, 226, 0.75);
+    }
+
+    /* =====================================================================
+       CARRELLO LATERALE & MODALI
+       ===================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 21, 18, 0.72);
+      z-index: 60;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 390px;
+      height: 100%;
+      background: var(--paper);
+      border-left: var(--border-heavy);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 21, 18, 0.78);
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .vintage-ticket {
+      width: 100%;
+      max-width: 480px;
+      background: var(--paper);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      border-radius: 4px;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .close-x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-display);
+      font-size: 1rem;
+    }
+
+    .close-x:hover {
+      background: var(--vermilion);
+    }
+
+    .cart-item {
+      background: var(--paper-dark);
+      border: 2px solid var(--ink);
+      padding: 10px 12px;
+      border-radius: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="barber-stripe"></div>
+
+  <!-- ===================================================================
+       1. HEADER COMPATTO
+       =================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link">
+        <span class="logo-circle">
+          <img
+            src="logo.png"
+            alt="Logo Barrio's Barber Shop"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <span class="logo-fallback" style="display:none;">BB<br/>SHOP</span>
+        </span>
+        <span>
+          <span class="brand-name">BARRIO'S</span>
+          <span class="brand-tag">Barber Shop</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigazione principale">
+        <a href="#servizi">Servizi</a>
+        <a href="#prenota">Prenota</a>
+        <a href="#clienti">Clienti</a>
+        <a href="#shop">Shop</a>
+        <a href="#galleria">Galleria</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="header-auth-btn" type="button" class="auth-btn" onclick="handleHeaderAuthClick()">
+          <span id="header-auth-label">Accedi / Registrati</span>
+        </button>
+        <button id="header-logout-btn" type="button" class="auth-btn hidden" onclick="logoutClient()" style="background: var(--ink); color: var(--paper);">
+          Esci
+        </button>
+        <button type="button" class="cart-btn" onclick="openCartDrawer()" aria-label="Apri carrello">
+          <span>Shop</span>
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+        <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Apri menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="#servizi" onclick="closeMobileMenu()">Servizi</a>
+      <a href="#prenota" onclick="closeMobileMenu()">Prenota</a>
+      <a href="#clienti" onclick="closeMobileMenu()">Clienti</a>
+      <a href="#shop" onclick="closeMobileMenu()">Shop</a>
+      <a href="#galleria" onclick="closeMobileMenu()">Galleria</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       2. HERO SECTION
+       =================================================================== -->
+  <section id="home" class="hero">
+    <img
+      id="hero-shop-img"
+      class="hero-bg-photo"
+      src="hero-shop.jpg"
+      alt="Barrio's Barber Shop storefront and crew"
+      onerror="handleHeroPhotoError()"
+    />
+    <div class="hero-bg-scrim" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-logo-ring">
+        <img
+          src="logo.png"
+          alt="Emblema Barrio's Barber Shop"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <div class="hero-logo-fallback" style="display:none;">BARRIO'S<br/>BARBER SHOP</div>
+      </div>
+      <h1>BARRIO'S BARBER SHOP</h1>
+
+      <div class="hero-actions">
+        <a href="#prenota" class="btn-old" style="padding: 14px 32px; font-size: 1.08rem;">
+          PRENOTA ORA
+        </a>
+        <label class="hero-upload-link" title="Anteprima locale della foto di sfondo">
+          <span id="hero-photo-status">Foto sfondo locale</span>
+          <input
+            type="file"
+            accept="image/*"
+            class="hidden"
+            onchange="handleHeroPhotoPreview(event)"
+          />
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       3. LISTINO SERVIZI (SENZA PREZZI)
+       =================================================================== -->
+  <section id="servizi" class="services-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="ribbon-title">Listino Servizi</div>
+        <p class="section-sub">Tutte le prestazioni includono consulenza e rifinitura. Seleziona un servizio per prenotare.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Colonna Tagli -->
+        <div class="service-col">
+          <div class="service-col-head">
+            <!-- SVG Forbici Old School -->
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="10" cy="26" r="5" fill="none" stroke="#181512" stroke-width="3"/>
+              <circle cx="26" cy="26" r="5" fill="none" stroke="#181512" stroke-width="3"/>
+              <path d="M13 22 L28 6 M23 22 L8 6" stroke="#C83E2B" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="18" cy="15" r="2.2" fill="#181512"/>
+            </svg>
+            <h3>Tagli</h3>
+          </div>
+          <ul class="service-list" id="services-tagli"></ul>
+        </div>
+
+        <!-- Colonna Barba con SVG Rasoio a Mano Libera (Straight Razor) -->
+        <div class="service-col">
+          <div class="service-col-head">
+            <!-- SVG Rasoio a Mano Libera (Straight Razor) -->
+            <svg width="42" height="36" viewBox="0 0 48 36" aria-hidden="true">
+              <path d="M6 26 L27 14 L30 19 L9 31 Z" fill="#C83E2B" stroke="#181512" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M28 15 L43 7 C45 11 43 16 39 18 L31 20 Z" fill="#F5EFE2" stroke="#181512" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="28.5" cy="16.8" r="2.4" fill="#181512"/>
+            </svg>
+            <h3>Barba</h3>
+          </div>
+          <ul class="service-list" id="services-barba"></ul>
+        </div>
+
+        <!-- Colonna Combo -->
+        <div class="service-col">
+          <div class="service-col-head">
+            <!-- SVG Stella Old School -->
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+              <polygon points="18,3 22,13 33,13 24,20 27,31 18,24 9,31 12,20 3,13 14,13" fill="#2B4C7E" stroke="#181512" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <h3>Combo</h3>
+          </div>
+          <ul class="service-list" id="services-combo"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       4. MODULO DI PRENOTAZIONE
+       =================================================================== -->
+  <section id="prenota" class="booking-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="ribbon-title">Prenota Poltrona</div>
+        <p class="section-sub">Aperti da Martedì a Sabato • Orari calcolati in base alla durata del servizio</p>
+      </div>
+
+      <div class="booking-box">
+        <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+          <div class="form-grid-2">
+            <div>
+              <label for="booking-service" class="field-label">Servizio *</label>
+              <select id="booking-service" class="field-control" onchange="handleServiceOrDateChange()"></select>
+            </div>
+            <div>
+              <label for="booking-barber" class="field-label">Barbiere *</label>
+              <select id="booking-barber" class="field-control">
+                <option value="Ema Manzoni">Ema Manzoni</option>
+                <option value="Luca Flash">Luca Flash</option>
+                <option value="Rafa Calixto">Rafa Calixto</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div>
+              <label for="booking-date" class="field-label">Giorno (Martedì – Sabato) *</label>
+              <input type="date" id="booking-date" class="field-control" required onchange="handleServiceOrDateChange()" />
+            </div>
+            <div>
+              <label for="selected-time" class="field-label">Orario Selezionato *</label>
+              <select id="selected-time" class="field-control" onchange="handleSelectTimeChange()"></select>
+            </div>
+          </div>
+
+          <div id="day-closed-alert" class="day-alert hidden">
+            <span id="day-closed-text">Chiuso in questo giorno. Seleziona un giorno da Martedì a Sabato.</span>
+            <button type="button" class="btn-old btn-paper" style="padding: 6px 12px; font-size: 0.78rem;" onclick="jumpToNextOpenDay()">
+              Vai al prossimo giorno aperto
+            </button>
+          </div>
+
+          <div class="slots-panel">
+            <div class="font-display" style="font-size: 0.9rem;">Orari Disponibili</div>
+            <div id="time-slots-grid" class="slots-grid"></div>
+          </div>
+
+          <div id="booking-summary" class="booking-summary">
+            Riepilogo in aggiornamento...
+          </div>
+
+          <div class="form-grid-3">
+            <div>
+              <label for="booking-name" class="field-label">Nome e Cognome *</label>
+              <input type="text" id="booking-name" class="field-control" required placeholder="Mario Rossi" />
+            </div>
+            <div>
+              <label for="booking-phone" class="field-label">Telefono *</label>
+              <input type="tel" id="booking-phone" class="field-control" required placeholder="+39 333 1234567" />
+            </div>
+            <div>
+              <label for="booking-email" class="field-label">Email *</label>
+              <input type="email" id="booking-email" class="field-control" required placeholder="mario@esempio.it" />
+            </div>
+          </div>
+
+          <div style="text-align: center;">
+            <button type="submit" class="btn-old" style="padding: 14px 34px; font-size: 1.05rem;">
+              Conferma Prenotazione
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       5. AREA CLIENTI
+       =================================================================== -->
+  <section id="clienti" class="clients-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="ribbon-title">Area Clienti</div>
+        <p class="section-sub">Registrati o accedi per compilare subito la prenotazione e consultare il tuo storico.</p>
+      </div>
+
+      <div class="clients-box">
+        <!-- Tessera Attiva -->
+        <div id="client-dashboard" class="card-pass hidden">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px dashed var(--sepia); padding-bottom:14px;">
+            <div>
+              <span style="display:inline-block; background:var(--vermilion); color:var(--paper); border:2px solid var(--ink); padding:2px 8px; font-family:var(--font-display); font-size:0.75rem; text-transform:uppercase;">Tessera Attiva</span>
+              <h3 id="client-pass-name" class="font-display" style="margin:6px 0 2px; font-size:1.5rem;"></h3>
+              <div id="client-pass-meta" class="font-mono" style="font-size:0.85rem; color:var(--sepia);"></div>
+            </div>
+            <button type="button" class="btn-old btn-ink" onclick="logoutClient()">Esci</button>
+          </div>
+
+          <div style="margin-top:18px;">
+            <div class="font-display" style="font-size:1rem;">Storico Prenotazioni</div>
+            <div id="client-bookings-list"></div>
+          </div>
+        </div>
+
+        <!-- Schede Registrazione / Accesso -->
+        <div id="client-auth-panel">
+          <div class="tab-row">
+            <button id="tab-register" type="button" class="tab-btn active" onclick="switchClientTab('register')">Registrazione</button>
+            <button id="tab-login" type="button" class="tab-btn" onclick="switchClientTab('login')">Accesso</button>
+          </div>
+
+          <div id="client-feedback" class="feedback-box hidden"></div>
+
+          <form id="client-register-form" onsubmit="handleRegisterSubmit(event, 'section')">
+            <div class="form-grid-2">
+              <div>
+                <label for="reg-name" class="field-label">Nome e Cognome *</label>
+                <input type="text" id="reg-name" class="field-control" required placeholder="Mario Rossi" />
+              </div>
+              <div>
+                <label for="reg-phone" class="field-label">Telefono *</label>
+                <input type="tel" id="reg-phone" class="field-control" required placeholder="+39 333 1234567" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div>
+                <label for="reg-email" class="field-label">Email *</label>
+                <input type="email" id="reg-email" class="field-control" required placeholder="mario@esempio.it" />
+              </div>
+              <div>
+                <label for="reg-password" class="field-label">Password *</label>
+                <input type="password" id="reg-password" class="field-control" required minlength="4" placeholder="Minimo 4 caratteri" />
+              </div>
+            </div>
+            <button type="submit" class="btn-old" style="width:100%;">Crea Account Cliente</button>
+          </form>
+
+          <form id="client-login-form" class="hidden" onsubmit="handleLoginSubmit(event, 'section')">
+            <div class="form-grid-2">
+              <div>
+                <label for="login-email" class="field-label">Email *</label>
+                <input type="email" id="login-email" class="field-control" required placeholder="mario@esempio.it" />
+              </div>
+              <div>
+                <label for="login-password" class="field-label">Password *</label>
+                <input type="password" id="login-password" class="field-control" required placeholder="La tua password" />
+              </div>
+            </div>
+            <button type="submit" class="btn-old btn-ink" style="width:100%;">Accedi</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       6A. SHOP PRODOTTI
+       =================================================================== -->
+  <section id="shop" class="shop-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="ribbon-title">Barrio's Shop</div>
+        <p class="section-sub">Pomate, oli e lozioni formulati per il banco da barbiere.</p>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       6B. GALLERIA FILTRABILE
+       =================================================================== -->
+  <section id="galleria" class="gallery-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="ribbon-title">Galleria</div>
+        <p class="section-sub">Tavole Old School, tagli, barbe e interni della bottega.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="tutti" onclick="setGalleryFilter('tutti')">Tutti</button>
+        <button type="button" class="filter-btn" data-filter="tagli" onclick="setGalleryFilter('tagli')">Tagli</button>
+        <button type="button" class="filter-btn" data-filter="barba" onclick="setGalleryFilter('barba')">Barba</button>
+        <button type="button" class="filter-btn" data-filter="bottega" onclick="setGalleryFilter('bottega')">Bottega</button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       7. FOOTER
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+            <span class="logo-circle">
+              <img
+                src="logo.png"
+                alt="Logo Footer Barrio's Barber Shop"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <span class="logo-fallback" style="display:none;">BB</span>
+            </span>
+            <span class="font-display" style="font-size:1.25rem;">Barrio's Barber Shop</span>
+          </div>
+          <p class="font-mono" style="font-size:0.86rem; margin:0;">
+            Tradizione da banco, lame affilate e spirito Old School.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Contatti</h4>
+          <p class="font-mono" style="font-size:0.86rem; margin:0; line-height:1.8;">
+            Via P. Ruggeri da Stabello, 72A, 24123 BG<br/>
+            Tel: <a href="tel:+393516048101" style="text-decoration:underline;">351 604 8101</a><br/>
+            Email: <a href="mailto:luco.9594@icloud.com" style="text-decoration:underline;">luco.9594@icloud.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Orari</h4>
+          <p class="font-mono" style="font-size:0.86rem; margin:0;">
+            Mar – Sab: 09:00 – 19:00<br/>
+            Dom – Lun: Chiuso
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        © <span id="footer-year"></span> Barrio's Barber Shop — Tutti i diritti riservati.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       CARRELLO LATERALE
+       =================================================================== -->
+  <div id="cart-drawer" class="drawer-backdrop hidden" onclick="handleBackdropClose(event, 'cart-drawer', closeCartDrawer)">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid var(--ink); padding-bottom:12px; margin-bottom:14px;">
+          <h3 class="font-display" style="margin:0; font-size:1.3rem;">Carrello Shop</h3>
+          <button type="button" class="close-x" style="position:static;" onclick="closeCartDrawer()">✕</button>
+        </div>
+        <div id="cart-items"></div>
+      </div>
+
+      <div style="border-top:3px solid var(--ink); padding-top:14px; margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; font-family:var(--font-display); font-size:1.15rem; margin-bottom:12px;">
+          <span>Totale</span>
+          <span id="cart-total">€0.00</span>
+        </div>
+        <button type="button" class="btn-old" style="width:100%;" onclick="checkoutCart()">Completa Ordine</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODALE AUTH RAPIDO
+       =================================================================== -->
+  <div id="auth-modal" class="modal-backdrop hidden" onclick="handleBackdropClose(event, 'auth-modal', closeAuthModal)">
+    <div class="vintage-ticket">
+      <button type="button" class="close-x" onclick="closeAuthModal()">✕</button>
+      <h3 class="font-display" style="margin:0 0 14px; text-align:center; font-size:1.45rem;">Barrio's Pass</h3>
+
+      <div class="tab-row">
+        <button id="modal-tab-login" type="button" class="tab-btn active" onclick="switchModalTab('login')">Accedi</button>
+        <button id="modal-tab-register" type="button" class="tab-btn" onclick="switchModalTab('register')">Registrati</button>
+      </div>
+
+      <div id="modal-auth-feedback" class="feedback-box hidden"></div>
+
+      <form id="modal-login-form" onsubmit="handleLoginSubmit(event, 'modal')">
+        <div style="margin-bottom:12px;">
+          <label for="modal-login-email" class="field-label">Email *</label>
+          <input type="email" id="modal-login-email" class="field-control" required />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label for="modal-login-password" class="field-label">Password *</label>
+          <input type="password" id="modal-login-password" class="field-control" required />
+        </div>
+        <button type="submit" class="btn-old btn-ink" style="width:100%;">Accedi</button>
+      </form>
+
+      <form id="modal-register-form" class="hidden" onsubmit="handleRegisterSubmit(event, 'modal')">
+        <div style="margin-bottom:10px;">
+          <label for="modal-reg-name" class="field-label">Nome e Cognome *</label>
+          <input type="text" id="modal-reg-name" class="field-control" required />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="modal-reg-phone" class="field-label">Telefono *</label>
+          <input type="tel" id="modal-reg-phone" class="field-control" required />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="modal-reg-email" class="field-label">Email *</label>
+          <input type="email" id="modal-reg-email" class="field-control" required />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label for="modal-reg-password" class="field-label">Password *</label>
+          <input type="password" id="modal-reg-password" class="field-control" required minlength="4" />
+        </div>
+        <button type="submit" class="btn-old" style="width:100%;">Registrati</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODALE TICKET / LIGHTBOX
+       =================================================================== -->
+  <div id="info-modal" class="modal-backdrop hidden" onclick="handleBackdropClose(event, 'info-modal', closeInfoModal)">
+    <div class="vintage-ticket">
+      <button type="button" class="close-x" onclick="closeInfoModal()">✕</button>
+      <h3 id="info-modal-title" class="font-display" style="margin:0 0 12px; font-size:1.4rem; text-align:center;"></h3>
+      <div id="info-modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DATI SERVIZI (10 prestazioni esatte, con prezzi e durate)
+       ===================================================================== */
+    const SERVICES = [
+      { id: "buzzcut", name: "BuzzCut / Taglio Corto Sfumato", category: "tagli", duration: 30, price: 28 },
+      { id: "classico", name: "Taglio Classico", category: "tagli", duration: 40, price: 28 },
+      { id: "baby", name: "Taglio baby (4-12 anni)", category: "tagli", duration: 30, price: 25 },
+      { id: "rasatura-testa", name: "Rasatura testa misura unica", category: "tagli", duration: 30, price: 20 },
+
+      { id: "barba-deluxe", name: "Barba DELUXE (con panni e shampoo)", category: "barba", duration: 30, price: 30 },
+      { id: "modellatura-veloce", name: "Modellatura barba veloce", category: "barba", duration: 20, price: 20 },
+      { id: "rasatura-italiana", name: "Rasatura barba tradizionale all'italiana", category: "barba", duration: 30, price: 25 },
+
+      { id: "combo-rasatura", name: "Combo Taglio di capelli e Rasatura tradizionale", category: "combo", duration: 60, price: 45 },
+      { id: "combo-deluxe", name: "Combo Deluxe (taglio capelli + modellatura barba)", category: "combo", duration: 90, price: 50 },
+      { id: "combo-veloce", name: "Combo Taglio + barba veloce", category: "combo", duration: 60, price: 45 }
+    ];
+
+    /* =====================================================================
+       DATI SHOP & GALLERIA (SVG auto-contenuti)
+       ===================================================================== */
+    const PRODUCTS = [
+      { id: "pomata-hold", name: "Pomata Tenuta Forte", price: 18, note: "Base acqua • Lucentezza media", accent: "#C83E2B" },
+      { id: "olio-barba", name: "Olio Barba Seppia", price: 22, note: "Mandorla & cedro • 50ml", accent: "#6E472B" },
+      { id: "dopobarba-bay", name: "Dopobarba Bay Rum", price: 24, note: "Lenitivo post-lama • 100ml", accent: "#2B4C7E" },
+      { id: "pettinino-osso", name: "Pettine Old School", price: 12, note: "Denti larghi • Anti-statico", accent: "#181512" }
+    ];
+
+    const GALLERY_ITEMS = [
+      { id: "g1", title: "Fade & Pompadour", category: "tagli", accent: "#C83E2B" },
+      { id: "g2", title: "Lama Libera & Panni Caldi", category: "barba", accent: "#2B4C7E" },
+      { id: "g3", title: "Banco & Poltrone", category: "bottega", accent: "#6E472B" },
+      { id: "g4", title: "Classico a Forbice", category: "tagli", accent: "#2B4C7E" },
+      { id: "g5", title: "Contorno Millimetrico", category: "barba", accent: "#C83E2B" },
+      { id: "g6", title: "Flash Sheet del Barrio", category: "bottega", accent: "#181512" }
+    ];
+
+    /* =====================================================================
+       STORAGE KEYS & STATO
+       ===================================================================== */
+    const KEYS = {
+      users: "barrios_users_v2",
+      session: "barrios_session_v2",
+      bookings: "barrios_bookings_v2",
+      cart: "barrios_cart_v2"
+    };
+
+    let activeGalleryFilter = "tutti";
+    let cart = readStorage(KEYS.cart, []);
+    let heroObjectUrl = null;
+
+    function handleHeroPhotoError() {
+      const img = document.getElementById("hero-shop-img");
+      const status = document.getElementById("hero-photo-status");
+      if (img) img.classList.add("hidden");
+      if (status) status.textContent = "Carica hero-shop.jpg";
+    }
+
+    function handleHeroPhotoPreview(event) {
+      const file = event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      if (heroObjectUrl) URL.revokeObjectURL(heroObjectUrl);
+      heroObjectUrl = URL.createObjectURL(file);
+
+      const img = document.getElementById("hero-shop-img");
+      const status = document.getElementById("hero-photo-status");
+
+      img.onload = () => {
+        img.classList.remove("hidden");
+      };
+      img.src = heroObjectUrl;
+      if (status) status.textContent = `Sfondo: ${file.name}`;
+    }
+
+    function handleHeroPhotoPreview(event) {
+      const file = event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+      if (heroObjectUrl) URL.revokeObjectURL(heroObjectUrl);
+      heroObjectUrl = URL.createObjectURL(file);
+
+      const img = document.getElementById("hero-shop-img");
+      const fallback = document.getElementById("hero-shop-fallback");
+      const status = document.getElementById("hero-photo-status");
+
+      img.onload = () => {
+        img.classList.remove("hidden");
+        fallback.classList.add("hidden");
+      };
+      img.src = heroObjectUrl;
+      if (status) status.textContent = `Anteprima locale: ${file.name}`;
+    }
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    /* =====================================================================
+       RENDER SERVIZI & SELECT PRENOTAZIONE
+       ===================================================================== */
+    function renderServices() {
+      const lists = {
+        tagli: document.getElementById("services-tagli"),
+        barba: document.getElementById("services-barba"),
+        combo: document.getElementById("services-combo")
+      };
+      const selectEl = document.getElementById("booking-service");
+      selectEl.innerHTML = "";
+
+      SERVICES.forEach((srv) => {
+        const li = document.createElement("li");
+        li.className = "service-item";
+        li.innerHTML = `
+          <div class="service-item-top">
+            <span class="service-name">${escapeHtml(srv.name)}</span>
+            <span style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+              <span class="service-price">${srv.price}€</span>
+              <span class="service-duration">${srv.duration} min</span>
+            </span>
+          </div>
+          <button type="button" class="service-book-btn" onclick="selectServiceAndScroll('${srv.id}')">
+            Prenota
+          </button>
+        `;
+        lists[srv.category].appendChild(li);
+
+        const opt = document.createElement("option");
+        opt.value = srv.id;
+        opt.textContent = `${srv.name} — ${srv.price}€ (${srv.duration} min)`;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function selectServiceAndScroll(serviceId) {
+      const selectEl = document.getElementById("booking-service");
+      selectEl.value = serviceId;
+      handleServiceOrDateChange();
+      document.getElementById("prenota").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function getSelectedService() {
+      const id = document.getElementById("booking-service").value;
+      return SERVICES.find(s => s.id === id) || SERVICES[0];
+    }
+
+    /* =====================================================================
+       LOGICA GIORNI (Mar-Sab) & ORARI (09:00-19:00, escluso 13:00-14:00)
+       ===================================================================== */
+    function isWorkingDay(dateStr) {
+      if (!dateStr) return false;
+      const parts = dateStr.split("-").map(Number);
+      if (parts.length !== 3) return false;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const day = d.getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mer, 4=Gio, 5=Ven, 6=Sab
+      return day >= 2 && day <= 6;
+    }
+
+    function getNextOpenDay(dateStr) {
+      const parts = (dateStr || "").split("-").map(Number);
+      const d = parts.length === 3 ? new Date(parts[0], parts[1] - 1, parts[2]) : new Date();
+      for (let i = 0; i < 10; i++) {
+        const candidate = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+        const iso = toIsoDate(candidate);
+        if (isWorkingDay(iso)) return iso;
+      }
+      return toIsoDate(new Date());
+    }
+
+    function toIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const day = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDateIt(dateStr) {
+      const parts = (dateStr || "").split("-").map(Number);
+      if (parts.length !== 3) return dateStr;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString("it-IT", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+    }
+
+    function minutesToTime(mins) {
+      const h = String(Math.floor(mins / 60)).padStart(2, "0");
+      const m = String(mins % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function computeSlotsForDuration(duration) {
+      const slots = [];
+      const step = 30;
+      const morningStart = 9 * 60;
+      const morningEnd = 13 * 60;
+      const afternoonStart = 14 * 60;
+      const afternoonEnd = 19 * 60;
+
+      // Fascia mattina: deve iniziare e finire entro le 13:00
+      for (let start = morningStart; start + duration <= morningEnd; start += step) {
+        slots.push({ start, end: start + duration, label: minutesToTime(start) });
+      }
+      // Fascia pomeriggio: deve iniziare >= 14:00 e finire entro le 19:00
+      for (let start = afternoonStart; start + duration <= afternoonEnd; start += step) {
+        slots.push({ start, end: start + duration, label: minutesToTime(start) });
+      }
+      return slots;
+    }
+
+    function handleServiceOrDateChange() {
+      const dateInput = document.getElementById("booking-date");
+      const alertBox = document.getElementById("day-closed-alert");
+      const alertText = document.getElementById("day-closed-text");
+      const slotsGrid = document.getElementById("time-slots-grid");
+      const timeSelect = document.getElementById("selected-time");
+
+      const dateVal = dateInput.value;
+      const service = getSelectedService();
+      const open = isWorkingDay(dateVal);
+
+      timeSelect.innerHTML = "";
+      slotsGrid.innerHTML = "";
+
+      if (!open) {
+        alertBox.classList.remove("hidden");
+        alertText.textContent = "Chiuso in questo giorno (aperti da Martedì a Sabato).";
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Nessun orario disponibile";
+        timeSelect.appendChild(opt);
+        timeSelect.disabled = true;
+        slotsGrid.innerHTML = `<div class="font-mono" style="font-size:0.85rem; color:var(--sepia);">Seleziona un giorno da Martedì a Sabato.</div>`;
+        updateBookingSummary();
+        return;
+      }
+
+      alertBox.classList.add("hidden");
+      timeSelect.disabled = false;
+
+      const slots = computeSlotsForDuration(service.duration);
+      slots.forEach((slot) => {
+        const opt = document.createElement("option");
+        opt.value = slot.label;
+        opt.textContent = `${slot.label} – ${minutesToTime(slot.end)}`;
+        timeSelect.appendChild(opt);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn";
+        btn.dataset.time = slot.label;
+        btn.innerHTML = `${slot.label}<br/><span style="font-size:0.72rem; opacity:0.8;">→ ${minutesToTime(slot.end)}</span>`;
+        btn.onclick = () => applySlotSelection(slot.label);
+        slotsGrid.appendChild(btn);
+      });
+
+      if (slots.length > 0) {
+        applySlotSelection(slots[0].label);
+      } else {
+        updateBookingSummary();
+      }
+    }
+
+    function applySlotSelection(timeLabel) {
+      const timeSelect = document.getElementById("selected-time");
+      timeSelect.value = timeLabel;
+
+      const buttons = document.querySelectorAll("#time-slots-grid .slot-btn");
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.time === timeLabel);
+      });
+      updateBookingSummary();
+    }
+
+    function handleSelectTimeChange() {
+      const val = document.getElementById("selected-time").value;
+      applySlotSelection(val);
+    }
+
+    function jumpToNextOpenDay() {
+      const dateInput = document.getElementById("booking-date");
+      dateInput.value = getNextOpenDay(dateInput.value);
+      handleServiceOrDateChange();
+    }
+
+    function updateBookingSummary() {
+      const summaryEl = document.getElementById("booking-summary");
+      const dateVal = document.getElementById("booking-date").value;
+      const barber = document.getElementById("booking-barber").value;
+      const service = getSelectedService();
+      const timeVal = document.getElementById("selected-time").value;
+
+      if (!isWorkingDay(dateVal) || !timeVal) {
+        summaryEl.textContent = "Seleziona un giorno lavorativo (Martedì–Sabato) per visualizzare la disponibilità.";
+        return;
+      }
+
+      const [h, m] = timeVal.split(":").map(Number);
+      const endLabel = minutesToTime(h * 60 + m + service.duration);
+      summaryEl.innerHTML = `
+        <strong>Riepilogo:</strong> ${escapeHtml(service.name)} — <strong>${service.price}€</strong> (${service.duration} min) con <strong>${escapeHtml(barber)}</strong><br/>
+        <strong>Giorno:</strong> ${escapeHtml(formatDateIt(dateVal))} • <strong>Orario:</strong> ${timeVal} – ${endLabel}
+      `;
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById("booking-date").value;
+      const timeVal = document.getElementById("selected-time").value;
+      if (!isWorkingDay(dateVal) || !timeVal) {
+        showInfoModal("Giorno non disponibile", "<p>Seleziona un giorno da Martedì a Sabato e un orario valido.</p>");
+        return;
+      }
+
+      const service = getSelectedService();
+      const barber = document.getElementById("booking-barber").value;
+      const name = document.getElementById("booking-name").value.trim();
+      const phone = document.getElementById("booking-phone").value.trim();
+      const email = document.getElementById("booking-email").value.trim().toLowerCase();
+
+      const [h, m] = timeVal.split(":").map(Number);
+      const endTime = minutesToTime(h * 60 + m + service.duration);
+
+      const entry = {
+        service: service.name,
+        price: service.price,
+        duration: service.duration,
+        barber,
+        date: dateVal,
+        time: timeVal,
+        endTime,
+        name,
+        phone,
+        email
+      };
+
+      const allBookings = readStorage(KEYS.bookings, {});
+      const list = Array.isArray(allBookings[email]) ? allBookings[email] : [];
+      list.unshift(entry);
+      allBookings[email] = list;
+      writeStorage(KEYS.bookings, allBookings);
+
+      const active = getActiveClient();
+      if (active && active.email.toLowerCase() === email) {
+        renderClientBookings(active);
+      }
+
+      showInfoModal(
+        "Ticket Prenotazione",
+        `
+          <div style="border:2px dashed var(--ink); padding:14px; background:var(--paper-dark); font-family:var(--font-mono); font-size:0.88rem;">
+            <p style="margin:4px 0;"><strong>Cliente:</strong> ${escapeHtml(name)}</p>
+            <p style="margin:4px 0;"><strong>Servizio:</strong> ${escapeHtml(service.name)}</p>
+            <p style="margin:4px 0;"><strong>Prezzo:</strong> ${service.price}€</p>
+            <p style="margin:4px 0;"><strong>Barbiere:</strong> ${escapeHtml(barber)}</p>
+            <p style="margin:4px 0;"><strong>Giorno:</strong> ${escapeHtml(formatDateIt(dateVal))}</p>
+            <p style="margin:4px 0;"><strong>Orario:</strong> ${timeVal} – ${endTime} (${service.duration} min)</p>
+            <p style="margin:4px 0;"><strong>Telefono:</strong> ${escapeHtml(phone)}</p>
+            <p style="margin:4px 0;"><strong>Email:</strong> ${escapeHtml(email)}</p>
+          </div>
+          <p class="font-mono" style="font-size:0.8rem; color:var(--sepia); margin-top:10px; text-align:center;">
+            Ti aspettiamo 5 minuti prima dell'appuntamento.
+          </p>
+        `
+      );
+    }
+
+    /* =====================================================================
+       AREA CLIENTI & AUTH (localStorage)
+       ===================================================================== */
+    function getActiveClient() {
+      const email = localStorage.getItem(KEYS.session);
+      if (!email) return null;
+      const users = readStorage(KEYS.users, []);
+      return users.find(u => u.email.toLowerCase() === email.toLowerCase()) || null;
+    }
+
+    function handleHeaderAuthClick() {
+      const client = getActiveClient();
+      if (client) {
+        document.getElementById("clienti").scrollIntoView({ behavior: "smooth" });
+      } else {
+        openAuthModal("login");
+      }
+    }
+
+    function switchClientTab(tab) {
+      const regForm = document.getElementById("client-register-form");
+      const loginForm = document.getElementById("client-login-form");
+      const regTab = document.getElementById("tab-register");
+      const loginTab = document.getElementById("tab-login");
+      document.getElementById("client-feedback").classList.add("hidden");
+
+      const isLogin = tab === "login";
+      regForm.classList.toggle("hidden", isLogin);
+      loginForm.classList.toggle("hidden", !isLogin);
+      regTab.classList.toggle("active", !isLogin);
+      loginTab.classList.toggle("active", isLogin);
+    }
+
+    function openAuthModal(tab) {
+      switchModalTab(tab || "login");
+      document.getElementById("modal-auth-feedback").classList.add("hidden");
+      document.getElementById("auth-modal").classList.remove("hidden");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function switchModalTab(tab) {
+      const loginForm = document.getElementById("modal-login-form");
+      const regForm = document.getElementById("modal-register-form");
+      const loginTab = document.getElementById("modal-tab-login");
+      const regTab = document.getElementById("modal-tab-register");
+      document.getElementById("modal-auth-feedback").classList.add("hidden");
+
+      const isReg = tab === "register";
+      loginForm.classList.toggle("hidden", isReg);
+      regForm.classList.toggle("hidden", !isReg);
+      loginTab.classList.toggle("active", !isReg);
+      regTab.classList.toggle("active", isReg);
+    }
+
+    function setFeedback(elId, msg, isError) {
+      const el = document.getElementById(elId);
+      el.textContent = msg;
+      el.className = `feedback-box ${isError ? "feedback-err" : "feedback-ok"}`;
+    }
+
+    function handleRegisterSubmit(e, source) {
+      e.preventDefault();
+      const isModal = source === "modal";
+      const fbId = isModal ? "modal-auth-feedback" : "client-feedback";
+
+      const name = document.getElementById(isModal ? "modal-reg-name" : "reg-name").value.trim();
+      const phone = document.getElementById(isModal ? "modal-reg-phone" : "reg-phone").value.trim();
+      const email = document.getElementById(isModal ? "modal-reg-email" : "reg-email").value.trim().toLowerCase();
+      const password = document.getElementById(isModal ? "modal-reg-password" : "reg-password").value;
+
+      const users = readStorage(KEYS.users, []);
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        setFeedback(fbId, "Email già registrata. Usa la scheda Accesso.", true);
+        return;
+      }
+
+      users.push({ name, phone, email, password });
+      writeStorage(KEYS.users, users);
+      localStorage.setItem(KEYS.session, email);
+
+      e.target.reset();
+      syncAuthUI();
+      if (isModal) {
+        closeAuthModal();
+      } else {
+        setFeedback("client-feedback", `Account creato per ${name}.`, false);
+      }
+    }
+
+    function handleLoginSubmit(e, source) {
+      e.preventDefault();
+      const isModal = source === "modal";
+      const fbId = isModal ? "modal-auth-feedback" : "client-feedback";
+
+      const email = document.getElementById(isModal ? "modal-login-email" : "login-email").value.trim().toLowerCase();
+      const password = document.getElementById(isModal ? "modal-login-password" : "login-password").value;
+
+      const users = readStorage(KEYS.users, []);
+      const found = users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!found) {
+        setFeedback(fbId, "Email o password non corretti.", true);
+        return;
+      }
+
+      localStorage.setItem(KEYS.session, found.email);
+      e.target.reset();
+      syncAuthUI();
+      if (isModal) closeAuthModal();
+    }
+
+    function logoutClient() {
+      localStorage.removeItem(KEYS.session);
+      syncAuthUI();
+    }
+
+    function prefillBookingFromClient(client) {
+      if (!client) return;
+      const nameEl = document.getElementById("booking-name");
+      const phoneEl = document.getElementById("booking-phone");
+      const emailEl = document.getElementById("booking-email");
+      if (nameEl && !nameEl.value) nameEl.value = client.name;
+      if (phoneEl && !phoneEl.value) phoneEl.value = client.phone;
+      if (emailEl) emailEl.value = client.email;
+    }
+
+    function renderClientBookings(client) {
+      const container = document.getElementById("client-bookings-list");
+      const allBookings = readStorage(KEYS.bookings, {});
+      const list = allBookings[client.email.toLowerCase()] || [];
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="font-mono" style="font-size:0.85rem; color:var(--sepia); margin-top:8px;">Nessuna prenotazione salvata ancora.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map(b => `
+        <div class="booking-history-item">
+          <div>
+            <div class="font-display" style="font-size:0.95rem;">${escapeHtml(b.service)}${b.price ? ` — ${b.price}€` : ""}</div>
+            <div class="font-mono" style="font-size:0.8rem; color:var(--sepia);">
+              ${escapeHtml(b.barber)} • ${escapeHtml(formatDateIt(b.date))}
+            </div>
+          </div>
+          <span class="service-duration">${b.time} – ${b.endTime}</span>
+        </div>
+      `).join("");
+    }
+
+    function syncAuthUI() {
+      const client = getActiveClient();
+      const authLabel = document.getElementById("header-auth-label");
+      const logoutBtn = document.getElementById("header-logout-btn");
+      const dashboard = document.getElementById("client-dashboard");
+      const authPanel = document.getElementById("client-auth-panel");
+
+      if (client) {
+        authLabel.textContent = client.name;
+        logoutBtn.classList.remove("hidden");
+        dashboard.classList.remove("hidden");
+        authPanel.classList.add("hidden");
+        document.getElementById("client-pass-name").textContent = client.name;
+        document.getElementById("client-pass-meta").textContent = `${client.email} • ${client.phone}`;
+        renderClientBookings(client);
+        prefillBookingFromClient(client);
+      } else {
+        authLabel.textContent = "Accedi / Registrati";
+        logoutBtn.classList.add("hidden");
+        dashboard.classList.add("hidden");
+        authPanel.classList.remove("hidden");
+      }
+    }
+
+    /* =====================================================================
+       SHOP & CARRELLO LATERALE
+       ===================================================================== */
+    function productSvg(accent) {
+      return `
+        <svg width="120" height="96" viewBox="0 0 120 96" aria-hidden="true">
+          <rect x="28" y="24" width="64" height="54" rx="6" fill="${accent}" stroke="#181512" stroke-width="4"/>
+          <rect x="34" y="14" width="52" height="14" rx="3" fill="#EAE0CA" stroke="#181512" stroke-width="3.5"/>
+          <rect x="38" y="42" width="44" height="20" fill="#F5EFE2" stroke="#181512" stroke-width="2.5"/>
+          <circle cx="60" cy="52" r="5" fill="#181512"/>
+        </svg>
+      `;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      grid.innerHTML = PRODUCTS.map(p => `
+        <div class="product-card">
+          <div>
+            <div class="product-art">${productSvg(p.accent)}</div>
+            <h3 class="font-display" style="margin:12px 0 4px; font-size:1.05rem;">${escapeHtml(p.name)}</h3>
+            <div class="font-mono" style="font-size:0.8rem; color:var(--sepia);">${escapeHtml(p.note)}</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="product-price">€${p.price.toFixed(2)}</span>
+            <button type="button" class="btn-old" style="padding:7px 12px; font-size:0.8rem;" onclick="addToCart('${p.id}')">
+              Aggiungi
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(i => i.id === productId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      writeStorage(KEYS.cart, cart);
+      renderCart();
+      openCartDrawer();
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== productId);
+      writeStorage(KEYS.cart, cart);
+      renderCart();
+    }
+
+    function renderCart() {
+      const countEl = document.getElementById("cart-count");
+      const itemsEl = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalPrice = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+      countEl.textContent = String(totalQty);
+      totalEl.textContent = `€${totalPrice.toFixed(2)}`;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p class="font-mono" style="font-size:0.88rem; color:var(--sepia);">Il carrello è vuoto.</p>`;
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div class="font-display" style="font-size:0.92rem;">${escapeHtml(item.name)}</div>
+            <div class="font-mono" style="font-size:0.8rem; color:var(--sepia);">€${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="updateCartQty('${item.id}', -1)">-</button>
+            <span class="font-mono" style="min-width:20px; text-align:center;">${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="updateCartQty('${item.id}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCartDrawer() {
+      document.getElementById("cart-drawer").classList.remove("hidden");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cart-drawer").classList.add("hidden");
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) {
+        showInfoModal("Carrello Vuoto", "<p>Aggiungi almeno un prodotto prima di completare l'ordine.</p>");
+        return;
+      }
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const summary = cart.map(i => `<li>${escapeHtml(i.name)} × ${i.qty}</li>`).join("");
+      cart = [];
+      writeStorage(KEYS.cart, cart);
+      renderCart();
+      closeCartDrawer();
+      showInfoModal(
+        "Ordine Registrato",
+        `<p>Grazie per il tuo ordine in bottega:</p><ul class="font-mono" style="font-size:0.88rem;">${summary}</ul><p class="font-display" style="font-size:1.1rem;">Totale: €${total.toFixed(2)}</p>`
+      );
+    }
+
+    /* =====================================================================
+       GALLERIA & LIGHTBOX
+       ===================================================================== */
+    function gallerySvg(item) {
+      return `
+        <svg viewBox="0 0 320 200" width="100%" style="display:block; border:2px solid #181512; background:#EAE0CA;" aria-hidden="true">
+          <rect x="0" y="0" width="320" height="200" fill="#EAE0CA"/>
+          <circle cx="160" cy="100" r="62" fill="${item.accent}" stroke="#181512" stroke-width="5"/>
+          <path d="M90 100 L230 100" stroke="#F5EFE2" stroke-width="6" stroke-dasharray="14 8"/>
+          <text x="160" y="106" text-anchor="middle" font-family="Impact, sans-serif" font-size="20" fill="#F5EFE2" letter-spacing="2">
+            BARRIO'S
+          </text>
+        </svg>
+      `;
+    }
+
+    function setGalleryFilter(filter) {
+      activeGalleryFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      const items = activeGalleryFilter === "tutti"
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter(g => g.category === activeGalleryFilter);
+
+      grid.innerHTML = items.map(item => `
+        <button type="button" class="gallery-card" onclick="openLightbox('${item.id}')">
+          ${gallerySvg(item)}
+          <div class="gallery-caption">
+            <span>${escapeHtml(item.title)}</span>
+            <span class="gallery-tag">${escapeHtml(item.category)}</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function openLightbox(id) {
+      const item = GALLERY_ITEMS.find(g => g.id === id);
+      if (!item) return;
+      showInfoModal(
+        item.title,
+        `${gallerySvg(item)}<p class="font-mono" style="font-size:0.86rem; color:var(--sepia); margin-top:10px; text-align:center;">Categoria: ${escapeHtml(item.category.toUpperCase())}</p>`
+      );
+    }
+
+    /* =====================================================================
+       MODALI, MENU MOBILE & UTILITY
+       ===================================================================== */
+    function showInfoModal(title, bodyHtml) {
+      document.getElementById("info-modal-title").textContent = title;
+      document.getElementById("info-modal-body").innerHTML = bodyHtml;
+      document.getElementById("info-modal").classList.remove("hidden");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("info-modal").classList.add("hidden");
+    }
+
+    function handleBackdropClose(e, id, closeFn) {
+      if (e.target && e.target.id === id) closeFn();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-nav").classList.toggle("open");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobile-nav").classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* =====================================================================
+       INIZIALIZZAZIONE
+       ===================================================================== */
+    (function init() {
+      document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+      renderServices();
+      renderProducts();
+      renderGallery();
+      renderCart();
+
+      const dateInput = document.getElementById("booking-date");
+      const todayIso = toIsoDate(new Date());
+      dateInput.value = isWorkingDay(todayIso) ? todayIso : getNextOpenDay(todayIso);
+
+      handleServiceOrDateChange();
+      syncAuthUI();
+    })();
+  </script>
+</body>
+</html>
